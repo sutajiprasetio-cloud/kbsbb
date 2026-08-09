@@ -81,8 +81,10 @@ function Slide({
           playsInline
           autoPlay={active}
           controls={false}
-          preload={eager ? "auto" : "metadata"}
+          preload="auto"
           onEnded={() => active && onEnded()}
+          onError={() => active && onEnded()}
+          onStalled={() => active && onEnded()}
           className={`absolute inset-0 h-full w-full object-center ${fit}`}
         />
       ) : (

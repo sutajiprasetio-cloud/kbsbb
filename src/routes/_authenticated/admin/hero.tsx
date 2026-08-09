@@ -5,7 +5,7 @@ export const Route = createFileRoute("/_authenticated/admin/hero")({
   component: () => (
     <CrudPage
       title="Hero Slider"
-      description="Slide di bagian atas beranda. Media bisa berupa gambar atau video (mp4/webm). Hanya media yang wajib — judul, subjudul, dan tombol opsional. Video diputar otomatis tanpa suara dan lanjut ke slide berikutnya setelah selesai."
+      description="Slide di bagian atas beranda. Media bisa berupa gambar atau video (mp4/webm). Penting: video mp4 harus berkodek H.264 — video hasil rekaman iPhone/HP (kodek H.265/HEVC) tidak bisa diputar di browser. Ukuran ideal di bawah 10 MB. Hanya media yang wajib — judul, subjudul, dan tombol opsional. Video diputar otomatis tanpa suara dan lanjut ke slide berikutnya setelah selesai."
       table="hero_slides"
       searchFields={["title", "subtitle"]}
       orderBy={{ column: "sort_order", ascending: true }}
