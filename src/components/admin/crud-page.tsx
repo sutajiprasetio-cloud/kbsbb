@@ -355,6 +355,7 @@ function DisplayModeField({
   imageSrc?: string | null;
 }) {
   const url = useMediaUrl(imageSrc);
+  const signedVideoUrl = useSignedMediaUrl(isVideoMedia(imageSrc) ? imageSrc : null);
   const fit = value === "contain" ? "object-contain" : value === "fill" ? "object-fill" : "object-cover";
 
   return (
