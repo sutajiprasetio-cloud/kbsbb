@@ -18,7 +18,7 @@ import {
 import { Plus, Pencil, Trash2, Search, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { MediaPicker } from "./media-picker";
-import { SafeImage, useMediaUrl } from "@/components/safe-image";
+import { SafeImage, useMediaUrl, useSignedMediaUrl } from "@/components/safe-image";
 import { isVideoMedia } from "@/components/hero-slider";
 
 import { RichTextEditor } from "./rich-text-editor";
@@ -355,6 +355,7 @@ function DisplayModeField({
   imageSrc?: string | null;
 }) {
   const url = useMediaUrl(imageSrc);
+  const signedVideoUrl = useSignedMediaUrl(isVideoMedia(imageSrc) ? imageSrc : null);
   const fit = value === "contain" ? "object-contain" : value === "fill" ? "object-fill" : "object-cover";
 
   return (
@@ -401,14 +402,19 @@ function DisplayModeField({
                 />
               )}
               {isVideoMedia(imageSrc) ? (
-                <video
-                  src={url}
-                  muted
-                  playsInline
-                  autoPlay
-                  loop
-                  className={`absolute inset-0 h-full w-full object-center ${fit}`}
-                />
+                signedVideoUrl ? (
+                  <video
+                    key={signedVideoUrl}
+                    src={signedVideoUrl}
+                    muted
+                    playsInline
+                    autoPlay
+                    loop
+                    className={`absolute inset-0 h-full w-full object-center ${fit}`}
+                  />
+                ) : (
+                  <div className="absolute inset-0 animate-pulse bg-muted" />
+                )
               ) : (
                 <SafeImage
                   src={imageSrc}

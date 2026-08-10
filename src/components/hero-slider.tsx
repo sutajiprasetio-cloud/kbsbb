@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SafeImage, useMediaUrl } from "@/components/safe-image";
+import { SafeImage, useMediaUrl, useSignedMediaUrl } from "@/components/safe-image";
 import { useTable } from "@/lib/public-data";
 
 const AUTOPLAY_MS = 5000;
@@ -40,10 +40,12 @@ function Slide({
   eager: boolean;
   onEnded: () => void;
 }) {
-  const url = useMediaUrl(slide.image_url);
+  const video = isVideoMedia(slide.image_url);
+  const imageUrl = useMediaUrl(slide.image_url);
+  const videoUrl = useSignedMediaUrl(slide.image_url);
+  const url = video ? videoUrl : imageUrl;
   const mode = text(slide.display_mode) || "cover";
   const fit = mode === "contain" ? "object-contain" : mode === "fill" ? "object-fill" : "object-cover";
-  const video = isVideoMedia(slide.image_url);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // Restart the clip whenever its slide becomes active; pause it otherwise.
@@ -66,27 +68,35 @@ function Slide({
       }`}
     >
       {/* Blurred fill so portrait/square media never crop or letterbox awkwardly */}
-      {mode === "contain" && !video && (
+      {mode === "contain" && url && (
         <div
           className="absolute inset-0 scale-110 bg-cover bg-center"
-          style={{ backgroundImage: `url("${url}")`, filter: "blur(20px)", opacity: 0.3 }}
+          style={
+            video
+              ? undefined
+              : { backgroundImage: `url("${url}")`, filter: "blur(20px)", opacity: 0.3 }
+          }
           aria-hidden
         />
       )}
       {video ? (
-        <video
-          ref={videoRef}
-          src={url}
-          muted
-          playsInline
-          autoPlay={active}
-          controls={false}
-          preload="auto"
-          onEnded={() => active && onEnded()}
-          onError={() => active && onEnded()}
-          onStalled={() => active && onEnded()}
-          className={`absolute inset-0 h-full w-full object-center ${fit}`}
-        />
+        videoUrl ? (
+          <video
+            ref={videoRef}
+            key={videoUrl}
+            src={videoUrl}
+            muted
+            playsInline
+            autoPlay={active}
+            controls={false}
+            preload="auto"
+            onEnded={() => active && onEnded()}
+            onError={() => active && onEnded()}
+            className={`absolute inset-0 h-full w-full object-center ${fit}`}
+          />
+        ) : (
+          <div className="absolute inset-0 bg-muted" aria-hidden />
+        )
       ) : (
         <SafeImage
           src={slide.image_url}
