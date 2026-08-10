@@ -18,7 +18,7 @@ import {
 import { Plus, Pencil, Trash2, Search, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { MediaPicker } from "./media-picker";
-import { SafeImage, useMediaUrl } from "@/components/safe-image";
+import { SafeImage, useMediaUrl, useSignedMediaUrl } from "@/components/safe-image";
 import { isVideoMedia } from "@/components/hero-slider";
 
 import { RichTextEditor } from "./rich-text-editor";
