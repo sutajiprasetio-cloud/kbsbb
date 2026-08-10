@@ -28,6 +28,7 @@ export function MediaPicker({ value, onChange }: { value: string; onChange: (v: 
   }
 
   const isVideo = /\.(mp4|webm|ogg|ogv|mov|m4v)(\?|#|$)/i.test(value ?? "");
+  const videoUrl = useSignedMediaUrl(isVideo ? value : null);
 
   return (
     <div className="space-y-2">
@@ -43,7 +44,11 @@ export function MediaPicker({ value, onChange }: { value: string; onChange: (v: 
       </div>
       {value && /^https?:\/\//.test(value) && (
         isVideo ? (
-          <video src={value} muted playsInline controls className="h-24 rounded border object-cover" />
+          videoUrl ? (
+            <video src={videoUrl} muted playsInline controls className="h-24 rounded border object-cover" />
+          ) : (
+            <div className="h-24 w-40 animate-pulse rounded border bg-muted" />
+          )
         ) : (
           <SafeImage src={value} alt="preview" className="h-24 rounded border object-cover" />
         )
