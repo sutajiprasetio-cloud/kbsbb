@@ -402,14 +402,19 @@ function DisplayModeField({
                 />
               )}
               {isVideoMedia(imageSrc) ? (
-                <video
-                  src={url}
-                  muted
-                  playsInline
-                  autoPlay
-                  loop
-                  className={`absolute inset-0 h-full w-full object-center ${fit}`}
-                />
+                signedVideoUrl ? (
+                  <video
+                    key={signedVideoUrl}
+                    src={signedVideoUrl}
+                    muted
+                    playsInline
+                    autoPlay
+                    loop
+                    className={`absolute inset-0 h-full w-full object-center ${fit}`}
+                  />
+                ) : (
+                  <div className="absolute inset-0 animate-pulse bg-muted" />
+                )
               ) : (
                 <SafeImage
                   src={imageSrc}
