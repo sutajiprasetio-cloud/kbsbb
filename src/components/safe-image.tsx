@@ -46,6 +46,37 @@ export function useMediaUrl(src?: string | null) {
   return resolved;
 }
 
+/**
+ * Like `useMediaUrl`, but returns `null` until a private-bucket value has been
+ * signed. Use for <video>, where loading an unsigned (403/400) URL first fires
+ * an error event before the signed URL arrives.
+ */
+export function useSignedMediaUrl(src?: string | null) {
+  const [resolved, setResolved] = useState<string | null>(() =>
+    mediaPath(src) ? null : (src ?? null),
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    const path = mediaPath(src);
+    if (!path) {
+      setResolved(src ?? null);
+      return;
+    }
+    setResolved(null);
+    (async () => {
+      const { data } = await supabase.storage.from("media").createSignedUrl(path, 60 * 60);
+      if (!cancelled) setResolved(data?.signedUrl ?? null);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
+  return resolved;
+}
+
+
 /** Tailwind object-fit class for a stored display_mode value. */
 export function fitClass(mode?: string | null) {
   const m = (mode ?? "").trim();
