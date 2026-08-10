@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SafeImage, useMediaUrl } from "@/components/safe-image";
+import { SafeImage, useMediaUrl, useSignedMediaUrl } from "@/components/safe-image";
 import { useTable } from "@/lib/public-data";
 
 const AUTOPLAY_MS = 5000;
